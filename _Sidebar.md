@@ -1,6 +1,7 @@
 👀 소개
 ---
 - [📙 프로젝트 & 팀원 소개](https://github.com/boostcampwm2025/iOS01-Hmm)
+- [기획 - 피그마](https://www.figma.com/design/YkU9uxBofYoj6XpDnqK0g5/Hmm?node-id=1-2&t=jKIJQOYqcNUvYNqe-1)
 
 
 📚 Rules
