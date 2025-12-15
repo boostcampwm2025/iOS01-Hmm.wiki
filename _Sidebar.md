@@ -15,7 +15,7 @@
 - [2025.12.10(수)](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/2025.12.10-%ED%9A%8C%EC%9D%98%EB%A1%9D)
 - [2025.12.11(목)](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/2025.12.11-%ED%9A%8C%EC%9D%98%EB%A1%9D)
 - [2025.12.12(금) 1주차 데모 준비](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/2025.12.12-%ED%9A%8C%EC%9D%98%EB%A1%9D)
-- [2025.12.15(월)]()
+- [2025.12.15(월)](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/2025.12.15-회의록)
 - [2025.12.16(화)]()
 - [2025.12.17(수)]()
 - [2025.12.18(목)]()
