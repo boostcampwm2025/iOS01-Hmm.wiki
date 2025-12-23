@@ -1,6 +1,7 @@
 👀 소개
 ---
 - [📙 프로젝트 & 팀원 소개](https://github.com/boostcampwm2025/iOS01-Hmm)
+- [🚩 기획 - 기획서](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/%EC%8B%9C%EB%8B%88%EC%96%B4-%EB%A6%AC%EB%B7%B0%EC%96%B4-%ED%94%BC%EB%93%9C%EB%B0%B1-%EB%A0%88%ED%8F%AC%ED%8A%B8)
 - [🎨 기획 - 피그마](https://www.figma.com/design/YkU9uxBofYoj6XpDnqK0g5/Hmm?node-id=1-2&t=jKIJQOYqcNUvYNqe-1)
 
 📚 Rules
@@ -20,6 +21,7 @@
 - [2025.12.17(수)](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/2025.12.17-회의록)
 - [2025.12.18(목)](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/2025.12.18-회의록)
 - [2025.12.19(금): 2주차 데모 준비](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/2025.12.19-%ED%9A%8C%EC%9D%98%EB%A1%9D-%5B2%EC%A3%BC%EC%B0%A8-%EB%8D%B0%EB%AA%A8-%EC%A4%80%EB%B9%84%5D)
+- [2025.12.23(화)](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/2025.12.23-%ED%9A%8C%EC%9D%98%EB%A1%9D)
 
 📸 데모
 ---
