@@ -1,7 +1,7 @@
 👀 소개
 ---
 - [📙 프로젝트 & 팀원 소개](https://github.com/boostcampwm2025/iOS01-Hmm)
-- [🚩 기획 - 기획서](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/%EC%8B%9C%EB%8B%88%EC%96%B4-%EB%A6%AC%EB%B7%B0%EC%96%B4-%ED%94%BC%EB%93%9C%EB%B0%B1-%EB%A0%88%ED%8F%AC%ED%8A%B8)
+- [🚩 기획 - 기획서](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/1인-개발자-키우기-기획서)
 - [🎨 기획 - 피그마](https://www.figma.com/design/YkU9uxBofYoj6XpDnqK0g5/Hmm?node-id=1-2&t=jKIJQOYqcNUvYNqe-1)
 
 📚 Rules
@@ -49,6 +49,6 @@
 
 ⚡️ 피드백
 ---
-- [시니어 리뷰어 피드백 레포트](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/%EC%8B%9C%EB%8B%88%EC%96%B4-%EB%A6%AC%EB%B7%B0%EC%96%B4-%ED%94%BC%EB%93%9C%EB%B0%B1-%EB%A0%88%ED%8F%AC%ED%8A%B8)
+- [시니어 리뷰어 피드백 레포트](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/1인-개발자-키우기-기획서)
 - [시니어 리뷰어 피드백 결과](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/%EC%8B%9C%EB%8B%88%EC%96%B4-%EB%A6%AC%EB%B7%B0%EC%96%B4-%ED%94%BC%EB%93%9C%EB%B0%B1-%EA%B2%B0%EA%B3%BC)
 
