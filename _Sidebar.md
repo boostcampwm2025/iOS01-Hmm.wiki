@@ -23,6 +23,7 @@
 - [2025.12.19(금): 2주차 데모 준비](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/2025.12.19-%ED%9A%8C%EC%9D%98%EB%A1%9D-%5B2%EC%A3%BC%EC%B0%A8-%EB%8D%B0%EB%AA%A8-%EC%A4%80%EB%B9%84%5D)
 - [2025.12.23(화)](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/2025.12.23-%ED%9A%8C%EC%9D%98%EB%A1%9D)
 - [2026.01.05(월)](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/2026.01.05-%ED%9A%8C%EC%9D%98%EB%A1%9D)
+- [2026.01.06(화)](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/2026.01.06-%ED%9A%8C%EC%9D%98%EB%A1%9D)
 
 📸 데모
 ---
