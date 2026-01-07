@@ -11,19 +11,25 @@
 
 📝 회의록
 ---
+#### 1주차
 - [2025.12.8(월)](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/2025.12.08-%ED%9A%8C%EC%9D%98%EB%A1%9D)
 - [2025.12.9(화)](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/2025.12.09-%ED%9A%8C%EC%9D%98%EB%A1%9D)
 - [2025.12.10(수)](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/2025.12.10-%ED%9A%8C%EC%9D%98%EB%A1%9D)
 - [2025.12.11(목)](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/2025.12.11-%ED%9A%8C%EC%9D%98%EB%A1%9D)
 - [2025.12.12(금) 1주차 데모 준비](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/2025.12.12-%ED%9A%8C%EC%9D%98%EB%A1%9D)
+#### 2주차
 - [2025.12.15(월)](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/2025.12.15-회의록)
 - [2025.12.16(화)](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/2025.12.16-회의록)
 - [2025.12.17(수)](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/2025.12.17-회의록)
 - [2025.12.18(목)](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/2025.12.18-회의록)
 - [2025.12.19(금): 2주차 데모 준비](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/2025.12.19-%ED%9A%8C%EC%9D%98%EB%A1%9D-%5B2%EC%A3%BC%EC%B0%A8-%EB%8D%B0%EB%AA%A8-%EC%A4%80%EB%B9%84%5D)
+#### 인터미션 중간 회의
 - [2025.12.23(화)](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/2025.12.23-%ED%9A%8C%EC%9D%98%EB%A1%9D)
+
+#### 3주차
 - [2026.01.05(월)](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/2026.01.05-%ED%9A%8C%EC%9D%98%EB%A1%9D)
 - [2026.01.06(화)](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/2026.01.06-%ED%9A%8C%EC%9D%98%EB%A1%9D)
+- [2026.01.07(수)](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/2026.1.7-%ED%9A%8C%EC%9D%98%EB%A1%9D)
 
 📸 데모
 ---
