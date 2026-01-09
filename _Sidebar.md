@@ -38,6 +38,7 @@
 
 - [🥷 1주차 데모 자료](https://drive.google.com/file/d/1VWh2icm2sEz1IEZf2P5IVuFTO5R2yRC0/view?usp=share_link)
 - [🥷 2주차 데모 자료](https://drive.google.com/file/d/1RYiYFbCZnFVPdL2fdegcY19IA9BwL4s2/view)
+- [🥷 3주차 데모 자료](https://drive.google.com/file/d/1P-qVeF1xK9onfjMvtu_ZIcb4kx_hKcgK/view?usp=drive_link)
 
 <!--
 🌿 데일리스크럼
