@@ -69,4 +69,4 @@
 
 📓 개발 기록
 ---
-- []()
+- [개발, 운영 타깃 분리](https://www.notion.so/2d5f45fef25580f3a665fa0ca67a6ce8?source=copy_link)
