@@ -73,7 +73,7 @@
 - [2주차 회고](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/2%EC%A3%BC%EC%B0%A8-%ED%8C%80-%ED%9A%8C%EA%B3%A0)
 - [3주차 회고](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/3주차-팀-회고)
 - [4주차 회고](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/4주차-팀-회고)
-- [5주차 회고](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/4주차-팀-회고)
+- [5주차 회고](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/2026.01.23-회의록)
 - [6주차 회고](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/4주차-팀-회고)
 
 ⚡️ 피드백
