@@ -45,6 +45,7 @@
 - [2026.01.20(화)](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/2026.1.20-회의록)
 - [2026.01.21(수)](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/2026.01.21(수))
 - [2026.01.22(목)](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/2026.1.22-회의록)
+- [2026.01.23(금)](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/2026.01.23-%ED%9A%8C%EC%9D%98%EB%A1%9D)
 
 📸 데모
 ---
