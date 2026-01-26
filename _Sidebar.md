@@ -49,6 +49,7 @@
 
 #### 6주차
 - [2026.01.26(월)](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/2026.1.26-회의록)
+
 📸 데모
 ---
 
