@@ -91,6 +91,6 @@
 - [개발, 운영 타깃 분리하기](https://www.notion.so/2d5f45fef25580f3a665fa0ca67a6ce8?source=copy_link)
 
 
-🗒️ 개발 기록
+🗒️ 개인정보 처리 방침
 ---
 - [개인정보 처리 방침](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4-%EC%B2%98%EB%A6%AC-%EB%B0%A9%EC%B9%A8)
