@@ -61,6 +61,8 @@
 - [🥷 3주차 데모 자료](https://drive.google.com/file/d/1P-qVeF1xK9onfjMvtu_ZIcb4kx_hKcgK/view?usp=drive_link)
 - [🥷 4주차 데모 자료](https://docs.google.com/presentation/d/1P4fCqer_FTrz1ZIPiquJSMFz8IGQF5oKWqjpkas7ryQ/edit?usp=sharing)
 - [🥷 5주차 데모 자료](https://docs.google.com/presentation/d/1CV3KA0HzZ0bgJgcczmHIPzaIA6kndO8vWZ4BK6aFRf8/edit?usp=sharing)
+- [🥷 6주차 데모 자료](https://docs.google.com/presentation/d/1Nr9jfDa_jcL_cw7FtJpyU8yKMWtYx2BYHepNVtO8BhY/edit?usp=sharing)
+
 
 <!--
 🌿 데일리스크럼
