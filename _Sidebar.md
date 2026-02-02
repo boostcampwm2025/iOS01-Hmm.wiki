@@ -98,7 +98,7 @@
 - [프로토타입 - 디자인 리소스 검증](https://www.notion.so/2ccf45fef25580ba9ce5e6d6aed757af)
 - [개발, 운영 타깃 분리하기](https://www.notion.so/2d5f45fef25580f3a665fa0ca67a6ce8?source=copy_link)
 - [iOS 햅틱 기능 추가](https://github.com/boostcampwm2025/iOS01-Hmm/pull/178)
-- [App Lifecycle에 따른 게임 내 일시정지 기능 구현] (https://github.com/boostcampwm2025/iOS01-Hmm/pull/219)
+- [App Lifecycle에 따른 게임 내 일시정지 기능 구현](https://github.com/boostcampwm2025/iOS01-Hmm/pull/219)
 - [릴리즈 노트 자동화 커스텀 워크플로우 구현](https://github.com/boostcampwm2025/iOS01-Hmm/pull/230)
 
 🗒️ 개인정보 처리 방침
