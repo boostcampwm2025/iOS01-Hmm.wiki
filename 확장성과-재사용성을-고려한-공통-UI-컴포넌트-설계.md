@@ -17,49 +17,232 @@
 ViewBuilder·ViewModifier를 활용해 유연한 API를 제공하고, AppColors·Constant 등 디자인 토큰을 정의해 4명이 동시에 개발해도 일관된 스타일을 유지할 수 있는 구조를 만드는 것이 목표였습니다.
 
 ---
-
 ## **Action (행동)**
 
 ### 1. 디자인 시스템 기반 구축
 
-- **#38 디자인 시스템 구조 설계**: DesignSystem 폴더 구조 구축. Bars, Buttons, Cards 등 컴포넌트 카테고리 분류. 일관된 UI 개발을 위한 기본 골격 수립.
-- **#75 컬러 시스템 구현**: Asset Catalog Color Set vs 코드(Hex/Extension) 관리 방식 비교 검토 후, Asset Catalog 선택. Gray/Orange/Beige 100~700 단계로 AppColors 타입 정의.
+피그마 디자인을 분석해 공통 UI 요소를 추출하고, DesignSystem 폴더 구조를 먼저 설계했습니다.
 
-### 2. Popup 컴포넌트 설계 (PR #116)
+컬러 시스템은 Asset Catalog Color Set vs 코드(Hex/Extension) 관리 방식을 비교 검토 후, Asset Catalog를 선택했습니다.
 
-- ViewBuilder 클로저 방식과 ContentView 인스턴스 직접 전달 방식의 **이중 초기화 패턴** 적용.
-- contentView 내부 뷰 크기에 따라 Popup 크기 자동 결정.
-- PopupConfiguration에 AnyView 사용해 다양한 View 타입을 하나의 설정 객체로 관리. 제네릭 `Popup<ContentView>`로 타입 안전성 확보.
+Gray/Orange/Beige 100~700 단계로 `AppColors` enum을 정의해 일관된 색상 사용을 보장했습니다.
 
-### 3. Toast ViewModifier 구현 (PR #173)
+```swift
+enum AppColors {
+    // Gray 100 ~ 700
+    static let gray100 = Color("Gray100")
+    static let gray500 = Color("Gray500")
+    
+    // Orange 100 ~ 700
+    static let orange300 = Color("Orange300")
+    static let orange500 = Color("Orange500")
+    
+    // Beige 100 ~ 400
+    static let beige100 = Color("Beige100")
+    
+    // Accent Colors
+    static let accentGreen = Color("AccentGreen")
+}
+```
 
-- ViewModifier로 `.toast(isShowing:message:duration:)` 형태의 선언적 API 제공.
-- 글자 길이에 맞춰 너비 확장, 줄바꿈 시 높이 자동 조절. 일정 Padding 유지.
-- `onChange(of: isShowing)`로 상태 감지, `withAnimation`으로 표시/숨김 애니메이션 처리. 화면 너비 70% 기준 최대 너비 적용.
+### 2. Popup 컴포넌트 설계
 
-### 4. DefaultSegmentControl의 Binding 설계 (PR #86)
+팝업 내용이 화면마다 다르므로, ViewBuilder 클로저 방식과 View 인스턴스 직접 전달 방식의 이중 초기화 패턴을 적용했습니다.
 
-- `@Binding var selection: Int`로 선택 상태를 화면에 위임.
-- private `SegmentButton` 분리로 단일 책임 원칙 적용.
-- 세그먼트 높이 40pt, 내부 패딩 4pt, TabBar와 동일한 Shadow 스타일. Constant enum으로 색상·크기·패딩 관리.
-- `#Preview`로 2/3/4개 세그먼트 조합 검증.
+```swift
+struct Popup<ContentView: View>: View {
+    let title: String
+    let contentView: ContentView
 
-### 5. MissionCard 조합형 구조 (PR #107)
+    // 방식 1: ViewBuilder 클로저 - 인라인 작성에 적합
+    init(title: String, @ViewBuilder contentView: () -> ContentView) {
+        self.title = title
+        self.contentView = contentView()
+    }
 
-- **MissionCardButton**: acquired(획득하기)/completed(달성 완료) 상태 지원. 추후 inProgress(진행률 표시) 확장.
-- **MissionCard**: MissionCardContentView·MissionCardButton·CurrencyLabel 등 작은 컴포넌트로 분리.
-- `buttonState` enum으로 클릭 가능/완료/진행 중 상태별 UI 분기. 상위 View에서 상태 제어.
+    // 방식 2: View 인스턴스 직접 전달 - 미리 정의된 View 재사용
+    init(title: String, contentView: ContentView) {
+        self.title = title
+        self.contentView = contentView
+    }
+}
+```
 
-### 6. 기타 핵심 컴포넌트 설계 원칙
+사용 예시:
 
-- **HousingCard (PR #101)**: 초기 4가지 복합 상태 대신 `isEquipped`, `isSelected`로 표현 분리. 컴포넌트는 표현만 담당.
-- **QuizButton (PR #97)**: LargeButton과 유사 인터페이스. `isSelected` 파라미터로 상위 View의 `selectedIndex`와 연동.
-- **Button 시리즈 (PR #95, #98, #99)**: LargeButton/SmallButton/MediumButton 공통 Constant 패턴. fillStyle에 따른 backgroundColor·overlay 분기.
-- **WorkSegmentControl (PR #93)**: 기존 DefaultSegmentControl과 유사 인터페이스. 화면 넓이에 따른 유동적 레이아웃.
+```swift
+// 방식 1: 인라인 클로저
+Popup(title: "튜토리얼") {
+    VStack {
+        Text("당신은 취직에 실패한 개발자...")
+        TextField("닉네임", text: $nickname)
+        HStack {
+            MediumButton(title: "바로 시작", isFilled: false) { }
+            MediumButton(title: "튜토리얼", isFilled: true) { }
+        }
+    }
+}
 
-### 7. 디자인 토큰 통합
+// 방식 2: 미리 정의된 View
+let customContent = VStack { ... }
+Popup(title: "팝업 타이틀", contentView: customContent)
+```
 
-- AppColors, Constant enum을 컴포넌트 전반에 적용. Typography(textStyle) 확장으로 색상·간격·타이포그래피 일관성 확보.
+### 3. Toast ViewModifier
+
+ViewModifier를 활용해 `.toast(isShowing:message:duration:)` 형태의 선언적 API를 제공했습니다.
+
+```swift
+struct Toast: ViewModifier {
+    @Binding var isShowing: Bool
+    let message: String
+    let duration: Double
+
+    @State private var showContent: Bool = false
+    @State private var opacity: Double = 0
+
+    func body(content: Content) -> some View {
+        ZStack {
+            content
+            if showContent {
+                VStack {
+                    Spacer()
+                    Text(message)
+                        .textStyle(.callout)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 10)
+                        .background(AppColors.orange300)
+                        .cornerRadius(6)
+                        .frame(maxWidth: UIScreen.main.bounds.width * 0.7)
+                        .opacity(opacity)
+                }
+            }
+        }
+        .onChange(of: isShowing) { _, newValue in
+            if newValue {
+                showContent = true
+                withAnimation(.easeOut(duration: 0.3)) { opacity = 1 }
+                
+                DispatchQueue.main.asyncAfter(deadline: .now() + duration) {
+                    withAnimation(.easeIn(duration: 0.3)) { opacity = 0 }
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                        showContent = false
+                        isShowing = false
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
+View Extension으로 간결한 API 제공:
+
+```swift
+extension View {
+    func toast(isShowing: Binding<Bool>, message: String, duration: Double = 1.5) -> some View {
+        self.modifier(Toast(isShowing: isShowing, message: message, duration: duration))
+    }
+}
+
+// 사용 예시
+Text("메인 화면")
+    .toast(isShowing: $showToast, message: "저장되었습니다!")
+```
+
+### 4. MissionCard 조합형 구조
+
+MissionCard를 MissionCardContentView, MissionCardButton, CurrencyLabel 등 작은 컴포넌트로 분리해 조합하는 구조로 설계했습니다.
+
+ButtonState enum으로 상태별 UI를 분기하고, 상위 View에서 상태를 제어합니다.
+
+```swift
+extension MissionCardButton {
+    enum ButtonState: Equatable {
+        case claimable                              // 획득 가능
+        case claimed                                // 달성 완료
+        case inProgress(currentValue: Int, totalValue: Int)  // 진행 중
+        
+        var title: String {
+            switch self {
+            case .claimable: return "획득하기"
+            case .claimed: return "달성 완료"
+            case .inProgress(let current, let total):
+                return "\((Double(current) / Double(total) * 100).formatted())%"
+            }
+        }
+        
+        var backgroundColor: Color {
+            switch self {
+            case .claimable: return AppColors.accentGreen
+            case .claimed: return AppColors.gray100
+            case .inProgress: return .white
+            }
+        }
+        
+        var isEnabled: Bool {
+            return self == .claimable
+        }
+    }
+}
+```
+
+MissionCard 조합 구조:
+
+```swift
+struct MissionCard: View {
+    let title: String
+    let reward: Cost
+    let imageName: String
+    let condition: String
+    let buttonState: MissionCardButton.ButtonState
+    var onButtonTap: (() -> Void)?
+
+    var body: some View {
+        MissionCardContentView(
+            title: title,
+            reward: reward,
+            imageName: imageName,
+            condition: condition,
+            buttonState: buttonState,
+            onButtonTap: onButtonTap
+        )
+        .padding(.all, 10)
+        .frame(height: 180)
+        .background { Rectangle().fill(AppColors.beige100) }
+    }
+}
+
+// 사용 예시
+MissionCard(
+    title: "탭따구리",
+    reward: .init(gold: 15),
+    imageName: "mission_trophy_gold",
+    condition: "탭 10,000회 달성",
+    buttonState: .inProgress(currentValue: 7356, totalValue: 10000)
+)
+```
+
+### 5. Constant enum 패턴
+
+모든 컴포넌트에 private enum Constant를 적용해 매직 넘버를 제거하고, 스타일 값을 한 곳에서 관리했습니다.
+
+```swift
+private enum Constant {
+    static let cornerRadius: CGFloat = 8
+    static let lineWidth: CGFloat = 2
+
+    enum Padding {
+        static let titleTop: CGFloat = 20
+        static let contentBottom: CGFloat = 20
+    }
+    
+    enum Color {
+        static let selectedBackground = AppColors.orange500
+        static let unselectedBackground = AppColors.gray100
+    }
+}
+```
 
 ---
 
