@@ -9,6 +9,24 @@
 - [⛳️ 그라운드 룰](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/%EA%B7%B8%EB%9D%BC%EC%9A%B4%EB%93%9C-%EB%A3%B0)
 - [🖋️ 컨벤션](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/%F0%9F%96%8B%EF%B8%8F-%EC%BB%A8%EB%B2%A4%EC%85%98)
 
+📓 개발 기록
+---
+- [프로토타입 - 디자인 리소스 검증](https://www.notion.so/2ccf45fef25580ba9ce5e6d6aed757af)
+- [개발, 운영 타깃 분리하기](https://www.notion.so/2d5f45fef25580f3a665fa0ca67a6ce8?source=copy_link)
+- [iOS 햅틱 기능 추가](https://github.com/boostcampwm2025/iOS01-Hmm/pull/178)
+- [App Lifecycle에 따른 게임 내 일시정지 기능 구현](https://github.com/boostcampwm2025/iOS01-Hmm/pull/219)
+- [릴리즈 노트 자동화 커스텀 워크플로우 구현](https://github.com/boostcampwm2025/iOS01-Hmm/pull/230)
+
+📸 데모
+---
+
+- [🥷 1주차 데모 자료](https://drive.google.com/file/d/1VWh2icm2sEz1IEZf2P5IVuFTO5R2yRC0/view?usp=share_link)
+- [🥷 2주차 데모 자료](https://drive.google.com/file/d/1RYiYFbCZnFVPdL2fdegcY19IA9BwL4s2/view)
+- [🥷 3주차 데모 자료](https://drive.google.com/file/d/1P-qVeF1xK9onfjMvtu_ZIcb4kx_hKcgK/view?usp=drive_link)
+- [🥷 4주차 데모 자료](https://docs.google.com/presentation/d/1P4fCqer_FTrz1ZIPiquJSMFz8IGQF5oKWqjpkas7ryQ/edit?usp=sharing)
+- [🥷 5주차 데모 자료](https://docs.google.com/presentation/d/1CV3KA0HzZ0bgJgcczmHIPzaIA6kndO8vWZ4BK6aFRf8/edit?usp=sharing)
+- [🥷 6주차 데모 자료](https://docs.google.com/presentation/d/1Nr9jfDa_jcL_cw7FtJpyU8yKMWtYx2BYHepNVtO8BhY/edit?usp=sharing)
+
 📝 회의록
 ---
 #### 1주차
@@ -57,28 +75,6 @@
 #### 7주차
 - [2026.02.02(월)](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/2026.02.02-회의록)
 
-📸 데모
----
-
-- [🥷 1주차 데모 자료](https://drive.google.com/file/d/1VWh2icm2sEz1IEZf2P5IVuFTO5R2yRC0/view?usp=share_link)
-- [🥷 2주차 데모 자료](https://drive.google.com/file/d/1RYiYFbCZnFVPdL2fdegcY19IA9BwL4s2/view)
-- [🥷 3주차 데모 자료](https://drive.google.com/file/d/1P-qVeF1xK9onfjMvtu_ZIcb4kx_hKcgK/view?usp=drive_link)
-- [🥷 4주차 데모 자료](https://docs.google.com/presentation/d/1P4fCqer_FTrz1ZIPiquJSMFz8IGQF5oKWqjpkas7ryQ/edit?usp=sharing)
-- [🥷 5주차 데모 자료](https://docs.google.com/presentation/d/1CV3KA0HzZ0bgJgcczmHIPzaIA6kndO8vWZ4BK6aFRf8/edit?usp=sharing)
-- [🥷 6주차 데모 자료](https://docs.google.com/presentation/d/1Nr9jfDa_jcL_cw7FtJpyU8yKMWtYx2BYHepNVtO8BhY/edit?usp=sharing)
-
-
-<!--
-🌿 데일리스크럼
----
-- 1주차
-  - [2025.12.9(화)]()
-  - [2025.12.10(수)]()
-  - [2025.12.11(목)]()
-  - [2025.12.12(금)]()
-  - [2025.12.13(화)]()
--->
-
 👽 팀 회고
 ---
 - [1주차 회고](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/1%EC%A3%BC%EC%B0%A8-%ED%8C%80-%ED%9A%8C%EA%B3%A0)
@@ -92,14 +88,6 @@
 ---
 - [시니어 리뷰어 피드백 레포트](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/1인-개발자-키우기-기획서)
 - [시니어 리뷰어 피드백 결과](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/%EC%8B%9C%EB%8B%88%EC%96%B4-%EB%A6%AC%EB%B7%B0%EC%96%B4-%ED%94%BC%EB%93%9C%EB%B0%B1-%EA%B2%B0%EA%B3%BC)
-
-📓 개발 기록
----
-- [프로토타입 - 디자인 리소스 검증](https://www.notion.so/2ccf45fef25580ba9ce5e6d6aed757af)
-- [개발, 운영 타깃 분리하기](https://www.notion.so/2d5f45fef25580f3a665fa0ca67a6ce8?source=copy_link)
-- [iOS 햅틱 기능 추가](https://github.com/boostcampwm2025/iOS01-Hmm/pull/178)
-- [App Lifecycle에 따른 게임 내 일시정지 기능 구현](https://github.com/boostcampwm2025/iOS01-Hmm/pull/219)
-- [릴리즈 노트 자동화 커스텀 워크플로우 구현](https://github.com/boostcampwm2025/iOS01-Hmm/pull/230)
 
 🗒️ 개인정보 처리 방침
 ---
