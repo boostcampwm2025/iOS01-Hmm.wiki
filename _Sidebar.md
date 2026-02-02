@@ -12,7 +12,7 @@
 📓 개발 기록
 ---
 - [프로토타입 - 디자인 리소스 검증](https://www.notion.so/2ccf45fef25580ba9ce5e6d6aed757af)
-- [개발, 운영 타깃 분리하기](https://www.notion.so/2d5f45fef25580f3a665fa0ca67a6ce8?source=copy_link)
+- [개발, 운영 타깃 분리하기](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/%EA%B0%9C%EB%B0%9C%EC%9A%A9-%EB%B0%8F-%EB%A6%B4%EB%A6%AC%EC%A6%88-%ED%83%80%EA%B9%83-%EB%B6%84%EB%A6%AC%ED%95%98%EA%B8%B0)
 - [iOS 햅틱 기능 추가](https://github.com/boostcampwm2025/iOS01-Hmm/pull/178)
 - [App Lifecycle에 따른 게임 내 일시정지 기능 구현](https://github.com/boostcampwm2025/iOS01-Hmm/pull/219)
 - [릴리즈 노트 자동화 커스텀 워크플로우 구현](https://github.com/boostcampwm2025/iOS01-Hmm/pull/230)
