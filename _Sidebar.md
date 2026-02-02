@@ -17,6 +17,7 @@
 - [SpriteKit 물리 엔진을 활용한 미니게임 개발 및 SwiftUI 통합](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/SpriteKit-물리-엔진을-활용한-미니게임-개발-및-SwiftUI-통합)
 - [개발, 운영 타깃 분리하기](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/%EA%B0%9C%EB%B0%9C,-%EC%9A%B4%EC%98%81-%ED%83%80%EA%B9%83-%EB%B6%84%EB%A6%AC%ED%95%98%EA%B8%B0)
 - [유저 데이터 영속성 구현 과정](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/%EC%9C%A0%EC%A0%80-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%98%81%EC%86%8D%EC%84%B1-%EA%B5%AC%ED%98%84-%EA%B3%BC%EC%A0%95)
+- [탭 말고 기울여라: CoreMotion으로 버그 피하기 시스템 구현하기](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/탭-말고-기울여라:-CoreMotion으로-버그-피하기-시스템-구현하기)
 
 📸 데모
 ---
