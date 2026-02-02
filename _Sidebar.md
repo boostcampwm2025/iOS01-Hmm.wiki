@@ -12,7 +12,7 @@
 📓 개발 기록
 ---
 - [게임 시스템 핵심 기술 검증하기](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/%EA%B0%9C%EB%B0%9C%EC%9E%90-%ED%82%A4%EC%9A%B0%EA%B8%B0-%EA%B2%8C%EC%9E%84-%EC%8B%9C%EC%8A%A4%ED%85%9C-%ED%95%B5%EC%8B%AC-%EA%B8%B0%EC%88%A0-%EA%B2%80%EC%A6%9D%ED%95%98%EA%B8%B0)
-- [사용자 게임 데이터를 수집하고 보상하는 미션 시스템 구현하기](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/%EC%82%AC%EC%9A%A9%EC%9E%90%EC%9D%98-%EA%B2%8C%EC%9E%84-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%A5%BC-%EC%88%98%EC%A7%91%ED%95%98%EA%B3%A0-%EB%B3%B4%EC%83%81%ED%95%98%EB%8A%94-%EB%AF%B8%EC%85%98-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EA%B5%AC%ED%98%84%ED%95%98%EA%B8%B0)
+- [게임 데이터 수집 및 미션 보상 시스템 구현하기](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/%EC%82%AC%EC%9A%A9%EC%9E%90%EC%9D%98-%EA%B2%8C%EC%9E%84-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%A5%BC-%EC%88%98%EC%A7%91%ED%95%98%EA%B3%A0-%EB%B3%B4%EC%83%81%ED%95%98%EB%8A%94-%EB%AF%B8%EC%85%98-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EA%B5%AC%ED%98%84%ED%95%98%EA%B8%B0)
 - [확장성과 재사용성을 고려한 공통 UI 컴포넌트 설계](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/%ED%99%95%EC%9E%A5%EC%84%B1%EA%B3%BC-%EC%9E%AC%EC%82%AC%EC%9A%A9%EC%84%B1%EC%9D%84-%EA%B3%A0%EB%A0%A4%ED%95%9C-%EA%B3%B5%ED%86%B5-UI-%EC%BB%B4%ED%8F%AC%EB%84%8C%ED%8A%B8-%EC%84%A4%EA%B3%84)
 - [SpriteKit 물리 엔진을 활용한 미니게임 개발 및 SwiftUI 통합](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/SpriteKit-물리-엔진을-활용한-미니게임-개발-및-SwiftUI-통합)
 - [개발, 운영 타깃 분리하기](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/%EA%B0%9C%EB%B0%9C,-%EC%9A%B4%EC%98%81-%ED%83%80%EA%B9%83-%EB%B6%84%EB%A6%AC%ED%95%98%EA%B8%B0)
