@@ -19,6 +19,7 @@
 - [유저 데이터 영속성 구현](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/%EC%9C%A0%EC%A0%80-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%98%81%EC%86%8D%EC%84%B1-%EA%B5%AC%ED%98%84-%EA%B3%BC%EC%A0%95)
 - [CoreMotion으로 버그 피하기 시스템 구현](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/탭-말고-기울여라:-CoreMotion으로-버그-피하기-시스템-구현하기)
 - [Swift Concurrency Race Condition 분석](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/Swift-Concurrency-Race-Condition-%EB%B6%84%EC%84%9D)
+- [123](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/Actor%EB%A1%9C-%EC%8B%9C%EC%9E%91%ED%95%B4-MainActor%EB%A1%9C-%EB%81%9D%EB%82%9C-Swift-Concurrency-%EC%84%A4%EA%B3%84-%EA%B8%B0%EB%A1%9D)
 
 📸 데모
 ---
