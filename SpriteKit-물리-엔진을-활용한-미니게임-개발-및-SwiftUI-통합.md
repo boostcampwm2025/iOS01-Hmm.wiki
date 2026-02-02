@@ -1,14 +1,20 @@
 ## **Situation (상황)**
 
-"개발자 키우기" 육성 시뮬레이션 게임을 기획하면서, 4종의 미니게임(코드짜기, 언어 맞추기, 버그 피하기, 데이터 쌓기) 중 **데이터 쌓기 게임**에 블록을 떨어뜨려 쌓는 물리 기반 인터랙션이 필요했습니다. 단순히 탭하면 점수가 오르는 게임이 아니라, 블록이 좌우로 움직이다가 터치하면 중력에 의해 떨어지고, 이전 블록 위에 정확히 올라가야 성공하는 게임을 구현해야 했습니다.
+"개발자 키우기" 육성 시뮬레이션 게임을 기획하면서, 4종의 미니게임(코드짜기, 언어 맞추기, 버그 피하기, 데이터 쌓기) 중 **데이터 쌓기 게임**에 블록을 떨어뜨려 쌓는 물리 기반 인터랙션이 필요했습니다.
 
-처음에는 SwiftUI의 `withAnimation`과 `offset`만으로 구현을 시도했지만, 중력·충돌·물리 시뮬레이션을 직접 계산하려니 코드가 복잡해지고 자연스러운 움직임을 만들기 어려웠습니다. 또한 메인 화면에서 캐릭터가 눈을 깜빡이거나 웃는 등 간단한 애니메이션도 필요했는데, SwiftUI만으로는 프레임 기반 애니메이션을 다루기가 번거로웠습니다.
+단순히 탭하면 점수가 오르는 게임이 아니라, 블록이 좌우로 움직이다가 터치하면 중력에 의해 떨어지고, 이전 블록 위에 정확히 올라가야 성공하는 게임을 구현해야 했습니다.
+
+처음에는 SwiftUI의 `withAnimation`과 `offset`만으로 구현을 시도했지만, 중력·충돌·물리 시뮬레이션을 직접 계산하려니 코드가 복잡해지고 자연스러운 움직임을 만들기 어려웠습니다.
+
+또한 메인 화면에서 캐릭터가 눈을 깜빡이거나 웃는 등 간단한 애니메이션도 필요했는데, SwiftUI만으로는 프레임 기반 애니메이션을 다루기가 번거로웠습니다.
 
 ---
 
 ## **Task (과제)**
 
-SpriteKit의 물리 엔진(SKPhysicsBody)과 액션 시스템(SKAction)을 활용해 블록 쌓기 게임을 구현하고, 이를 SwiftUI 기반 앱에 자연스럽게 통합해야 했습니다. 게임 로직(점수 계산, 성공/실패 판정)은 별도 모델로 분리하고, SpriteKit Scene은 순수하게 렌더링과 물리 처리만 담당하도록 구조를 설계하는 것이 목표였습니다.
+SpriteKit의 물리 엔진(SKPhysicsBody)과 액션 시스템(SKAction)을 활용해 블록 쌓기 게임을 구현하고, 이를 SwiftUI 기반 앱에 자연스럽게 통합해야 했습니다.
+
+게임 로직(점수 계산, 성공/실패 판정)은 별도 모델로 분리하고, SpriteKit Scene은 순수하게 렌더링과 물리 처리만 담당하도록 구조를 설계하는 것이 목표였습니다.
 
 ---
 
@@ -16,7 +22,9 @@ SpriteKit의 물리 엔진(SKPhysicsBody)과 액션 시스템(SKAction)을 활�
 
 ### 1. 프로토타입으로 SpriteKit 물리 엔진 검증
 
-본격적인 개발 전에 Prototype 프로젝트에서 SpriteKit의 물리 엔진이 블록 쌓기 게임에 적합한지 검증했습니다. `SKPhysicsBody`로 중력과 충돌을 테스트하고, `SKAction`으로 블록 이동 애니메이션을 구현해 봤습니다.
+본격적인 개발 전에 Prototype 프로젝트에서 SpriteKit의 물리 엔진이 블록 쌓기 게임에 적합한지 검증했습니다.
+
+`SKPhysicsBody`로 중력과 충돌을 테스트하고, `SKAction`으로 블록 이동 애니메이션을 구현해 봤습니다.
 
 ```swift
 // 물리 엔진 중력 설정
@@ -33,7 +41,9 @@ block.physicsBody = physicsBody
 
 ### 2. BlockItem 컴포넌트 설계
 
-블록을 `SKSpriteNode`를 상속한 `BlockItem` 클래스로 구현했습니다. 블록의 이동, 중력 활성화, 위치 고정 등 동작을 메서드로 캡슐화해서 Scene에서 간결하게 사용할 수 있도록 했습니다.
+블록을 `SKSpriteNode`를 상속한 `BlockItem` 클래스로 구현했습니다.
+
+블록의 이동, 중력 활성화, 위치 고정 등 동작을 메서드로 캡슐화해서 Scene에서 간결하게 사용할 수 있도록 했습니다.
 
 ```swift
 final class BlockItem: SKSpriteNode {
@@ -80,7 +90,9 @@ final class BlockItem: SKSpriteNode {
 
 ### 3. StackGameScene과 게임 로직 분리
 
-**게임 로직(StackGame)**과 **렌더링(StackGameScene)**을 분리했습니다. Scene은 블록의 물리 처리와 화면 표시만 담당하고, 점수 계산·성공/실패 판정·피버 시스템은 `StackGame` 모델에서 처리합니다.
+**게임 로직(StackGame)**과 **렌더링(StackGameScene)**을 분리했습니다.
+
+Scene은 블록의 물리 처리와 화면 표시만 담당하고, 점수 계산·성공/실패 판정·피버 시스템은 `StackGame` 모델에서 처리합니다.
 
 ```swift
 final class StackGameScene: SKScene {
@@ -108,7 +120,9 @@ final class StackGameScene: SKScene {
 
 ### 4. 블록 정렬 체크 및 성공/실패 분기
 
-블록이 떨어져서 목표 높이에 도달하면, 이전 블록의 X 범위 안에 있는지 확인합니다. 정렬 성공 시 블록을 고정하고, 실패 시 물리를 유지해서 자연스럽게 떨어지도록 했습니다.
+블록이 떨어져서 목표 높이에 도달하면, 이전 블록의 X 범위 안에 있는지 확인합니다.
+
+정렬 성공 시 블록을 고정하고, 실패 시 물리를 유지해서 자연스럽게 떨어지도록 했습니다.
 
 ```swift
 private func evaluateBlock() {
@@ -147,7 +161,9 @@ private func checkAlignmentAndHandle(targetY: CGFloat) {
 
 ### 5. SKCameraNode로 카메라 자동 이동
 
-블록이 쌓일수록 화면이 위로 올라가야 합니다. `SKCameraNode`를 사용해서 블록 배치 성공 시 카메라를 부드럽게 이동시켰습니다.
+블록이 쌓일수록 화면이 위로 올라가야 합니다.
+
+`SKCameraNode`를 사용해서 블록 배치 성공 시 카메라를 부드럽게 이동시켰습니다.
 
 ```swift
 private func setupCamera() {
@@ -172,7 +188,9 @@ private func placeBlockSuccess() {
 
 ### 6. SwiftUI와 SpriteKit 통합 (SpriteView)
 
-SwiftUI의 `SpriteView`를 사용해서 SKScene을 SwiftUI 뷰 계층에 포함시켰습니다. 게임 결과(골드 획득량)는 클로저 콜백으로 SwiftUI에 전달해서 EffectLabel을 표시합니다.
+SwiftUI의 `SpriteView`를 사용해서 SKScene을 SwiftUI 뷰 계층에 포함시켰습니다.
+
+게임 결과(골드 획득량)는 클로저 콜백으로 SwiftUI에 전달해서 EffectLabel을 표시합니다.
 
 ```swift
 struct StackGameView: View {
@@ -207,7 +225,9 @@ struct StackGameView: View {
 
 ### 7. CharacterScene으로 캐릭터 애니메이션 구현
 
-메인 화면의 캐릭터 애니메이션도 SpriteKit으로 구현했습니다. `SKAction.sequence`를 활용해서 일정 간격으로 눈을 깜빡이고, 골드 획득 시 웃는 애니메이션을 재생합니다.
+메인 화면의 캐릭터 애니메이션도 SpriteKit으로 구현했습니다.
+
+`SKAction.sequence`를 활용해서 일정 간격으로 눈을 깜빡이고, 골드 획득 시 웃는 애니메이션을 재생합니다.
 
 ```swift
 final class CharacterScene: SKScene {
@@ -256,9 +276,13 @@ final class CharacterScene: SKScene {
 
 ## **Result (결과)**
 
-SpriteKit의 물리 엔진 덕분에 중력·충돌 시뮬레이션을 직접 구현하지 않고도 자연스러운 블록 쌓기 게임을 만들 수 있었습니다. 블록이 떨어질 때의 가속감, 쌓였을 때의 안정감이 물리 엔진 없이는 구현하기 어려웠을 것입니다.
+SpriteKit의 물리 엔진 덕분에 중력·충돌 시뮬레이션을 직접 구현하지 않고도 자연스러운 블록 쌓기 게임을 만들 수 있었습니다.
 
-게임 로직(StackGame)과 렌더링(StackGameScene)을 분리한 덕분에, 피버 시스템이나 버프 효과 같은 기능을 추가할 때 Scene 코드를 건드리지 않고 모델만 수정하면 되어서 유지보수가 수월했습니다. 또한 `SpriteView`를 통해 SwiftUI 앱에 SpriteKit Scene을 자연스럽게 통합할 수 있어서, 게임 영역은 SpriteKit으로, UI(툴바, 이펙트 라벨)는 SwiftUI로 구현하는 하이브리드 구조가 가능했습니다.
+블록이 떨어질 때의 가속감, 쌓였을 때의 안정감이 물리 엔진 없이는 구현하기 어려웠을 것입니다.
+
+게임 로직(StackGame)과 렌더링(StackGameScene)을 분리한 덕분에, 피버 시스템이나 버프 효과 같은 기능을 추가할 때 Scene 코드를 건드리지 않고 모델만 수정하면 되어서 유지보수가 수월했습니다.
+
+또한 `SpriteView`를 통해 SwiftUI 앱에 SpriteKit Scene을 자연스럽게 통합할 수 있어서, 게임 영역은 SpriteKit으로, UI(툴바, 이펙트 라벨)는 SwiftUI로 구현하는 하이브리드 구조가 가능했습니다.
 
 ---
 
