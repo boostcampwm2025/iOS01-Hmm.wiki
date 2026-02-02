@@ -246,13 +246,13 @@ private enum Constant {
 
 ---
 
-## **Result (결과)**
+## Result (결과)
 
-- **29개 컴포넌트** 구축: Popup, Toast, DefaultSegmentControl, MissionCard, ProgressBar, StatusBar, TabBar, GameToolBar, LargeButton, MediumButton, SmallButton, CurrencyLabel, HousingCard 등.
-- **14개 이상 화면**에서 공통 컴포넌트 재사용.
-- 화면당 **50~100줄 이상** 코드 중복 제거.
-- 스타일 변경 시 컴포넌트 한 곳만 수정해 전체 앱에 반영 가능.
-- 새 화면 추가 시 기존 컴포넌트 조합으로 개발 속도 향상.
+초기에 디자인 시스템과 컴포넌트 구조를 먼저 잡아둔 덕분에, 4명의 팀원이 각자 다른 화면을 개발하면서도 일관된 UI를 유지할 수 있었습니다. 새로운 화면을 만들 때 Popup, Toast, SegmentControl 같은 기존 컴포넌트를 조합하기만 하면 되어서 개발 속도가 눈에 띄게 빨라졌고, 중간에 디자인 수정이 있을 때도 컴포넌트 파일 한 곳만 고치면 전체 앱에 반영되어 유지보수가 수월했습니다.
+
+특히 MissionCard처럼 여러 작은 컴포넌트를 조합하는 패턴을 적용하면서, 복잡한 UI도 레고 블록 쌓듯이 구성할 수 있다는 점을 체감했습니다. `@Binding`으로 상태를 상위 View에 위임하는 설계 덕분에 컴포넌트는 표현에만 집중하고, 비즈니스 로직은 화면 단에서 관리하는 명확한 역할 분리가 가능했습니다.
+
+이 경험을 통해 SwiftUI의 ViewBuilder와 ViewModifier를 활용한 선언적 API 설계 역량을 키웠고, "처음에 구조를 잘 잡아두면 나중에 편하다"는 것을 몸소 느꼈습니다.
 
 ---
 
