@@ -90,7 +90,7 @@ final class BlockItem: SKSpriteNode {
 
 ### 3. StackGameScene과 게임 로직 분리
 
-**게임 로직(StackGame)**과 **렌더링(StackGameScene)**을 분리했습니다.
+게임 로직(StackGame)과 렌더링(StackGameScene)을 분리했습니다.
 
 Scene은 블록의 물리 처리와 화면 표시만 담당하고, 점수 계산·성공/실패 판정·피버 시스템은 `StackGame` 모델에서 처리합니다.
 
