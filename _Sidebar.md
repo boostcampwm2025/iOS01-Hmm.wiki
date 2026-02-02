@@ -16,7 +16,7 @@
 - [iOS 햅틱 기능 추가](https://github.com/boostcampwm2025/iOS01-Hmm/pull/178)
 - [App Lifecycle에 따른 게임 내 일시정지 기능 구현](https://github.com/boostcampwm2025/iOS01-Hmm/pull/219)
 - [릴리즈 노트 자동화 커스텀 워크플로우 구현](https://github.com/boostcampwm2025/iOS01-Hmm/pull/230)
-
+- [확장성과 재사용성을 고려한 공통 UI 컴포넌트 설계](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/%ED%99%95%EC%9E%A5%EC%84%B1%EA%B3%BC-%EC%9E%AC%EC%82%AC%EC%9A%A9%EC%84%B1%EC%9D%84-%EA%B3%A0%EB%A0%A4%ED%95%9C-%EA%B3%B5%ED%86%B5-UI-%EC%BB%B4%ED%8F%AC%EB%84%8C%ED%8A%B8-%EC%84%A4%EA%B3%84)
 📸 데모
 ---
 
