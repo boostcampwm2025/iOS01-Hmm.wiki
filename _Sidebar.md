@@ -78,6 +78,8 @@
 
 #### 7주차
 - [2026.02.02(월)](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/2026.02.02-회의록)
+- [2026.02.03(화)](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/2026.02.03-회의록)
+
 
 👽 팀 회고
 ---
