@@ -20,6 +20,8 @@
 - [CoreMotion으로 버그 피하기 시스템 구현](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/탭-말고-기울여라:-CoreMotion으로-버그-피하기-시스템-구현하기)
 - [Swift Concurrency Race Condition 분석](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/Swift-Concurrency-Race-Condition-%EB%B6%84%EC%84%9D)
 - [Actor로 시작해 MainActor로 끝난 Swift Concurrency 설계 기록](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/Actor%EB%A1%9C-%EC%8B%9C%EC%9E%91%ED%95%B4-MainActor%EB%A1%9C-%EB%81%9D%EB%82%9C-Swift-Concurrency-%EC%84%A4%EA%B3%84-%EA%B8%B0%EB%A1%9D)
+- [버그피하기 게임 성능 최적화 - CPU 피크 안정화]()
+
 
 📸 데모
 ---
