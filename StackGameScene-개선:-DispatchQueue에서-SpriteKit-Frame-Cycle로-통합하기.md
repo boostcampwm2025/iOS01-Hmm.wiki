@@ -17,7 +17,6 @@
 ## **Task (과제)**
 
 1. `DispatchQueue.main.asyncAfter` 기반의 작업 예약 구조를 제거하여 블록 낙하 판정 및 블록 생성 로직을 SpriteKit 프레임 루프에 통합시킨다.
-    
 
 ---
 
@@ -25,7 +24,9 @@
 
 현재 코드에서 **DispatchQueue**를 사용하여 실행되는 작업은 크게 두 가지입니다.
 
-- `evaluateBlock`: 떨어지기 시작한 블록이 목표 지점에 닿을 때까지 반복적으로 호출되며 목표 지점 도달 여부를 확인합니다.
+- `evaluateBlock`: 떨어지기 시작한 블록이 목표 지점에 닿을 때까지 반복적으로 호출되며 목표 지점 도달 여부를 확인합니다. 
+
+   이때 지속적인 메인 큐 스케줄링 비용이 발생할 수 있습니다.  
 
 ```swift
     private func evaluateBlock() {
@@ -75,7 +76,7 @@
 
 먼저 `evaluateBlock` 로직의 경우, 
 
-기존 코드에서 의도적으로 0.05초라는 간격을 설정하여 작업을 예약했지만, SpriteKit의 프레임 사이클에 통합시킨다면 자동으로 프레임 단위 업데이트가 가능합니다.
+기존 코드에서 의도적으로 0.05초라는 간격을 설정하여 메인 큐에 작업을 예약했지만, SpriteKit의 프레임 사이클에 통합시킨다면 자동으로 프레임 단위 업데이트가 가능합니다.
 
 이를 SpriteKit이 제공하는 프레임 기반 콜백인 `didSimulatePhysics()`내부에서 실행되도록 하여,
 
@@ -96,16 +97,12 @@
 
 를 사용했습니다.
 
-### 프레임 루프 내 중복 실행 방지
-
-해당 메서드는 프레임마다 실행됩니다. 따라서 동일한 블록에 대해 발생할 수 있는 불필요한 연산을 방지하기 위해 
-
-블록이 낙하 중일 때만 판정 로직이 실행되도록 `isCheckingFall` 플래그를 도입하여 **낙하 판정이 필요한 구간에서만 정렬 및 배치 처리 로직이 수행되도록** 제한하였습니다.
+해당 메서드는 프레임마다 실행됩니다. 그러나 실제 블록 정렬을 체크하고 처리하는 로직은 한 번만 실행되어 부하가 거의 없다고 볼 수 있습니다.
 
 ```swift
     /// 매 프레임마다 실행되며, 물리 계산이 끝난 이후 블록의 위치를 판단합니다.
     override func didSimulatePhysics() {
-        guard isCheckingFall, !isGamePaused else { return }
+        guard !isGamePaused else { return }
 
         guard let block = currentBlockView,
               let previousBlock = stackGame.previousBlock else { return }
@@ -115,10 +112,6 @@
 
         // 3. 목표 높이 도달 체크
         if block.position.y <= targetY {
-            // 다음 로직을 타기 전에 플래그로 막아, 다음 didSimulatePhysics 함수의 실행을 차단합니다.
-            isCheckingFall = false
-
-            // 정렬 및 배치 처리 실행
             checkAlignmentAndHandle(targetY: targetY)
         }
     }
@@ -193,13 +186,10 @@ func runAfterDelay(on block: SKNode, delay: TimeInterval, completion: @escaping 
 
 1. **DispatchQueue 기반 반복 예약 제거**
     - 기존 `evaluateBlock`과 `spawnBlock`의 반복 `DispatchQueue.main.asyncAfter` 호출이 제거되었습니다.
+    - 매 실행시 메인 큐에 작업을 예약하는 스케줄링 오버헤드가 발생하지 않습니다.
+    - Scene 일시정지나 블록 제거 시에도 예약된 클로저가 실행될 가능성이 차단되었습니다.
 2. **블록 낙하 판정 로직을 SpriteKit 프레임 루프에 통합**
-    - `didSimulatePhysics()`를 활용하여 블록 낙하 위치 판정이 물리 계산 이후 단계에서 수행되도록 변경되었습니다.
-    - `isCheckingFall` 플래그를 사용하여 **낙하 중인 블록에 대해서만 판정 로직이 실행**되도록 제한하여 불필요한 연산을 제거했습니다.
+    - `didSimulatePhysics()`를 활용하여 블록 낙하 위치 판정이 물리 계산 이후 단계에서 보다 정확히 수행되도록 변경되었습니다.
 3. **SKAction 기반 블록 생성/삭제 딜레이 처리**
     - 기존 DispatchQueue로 처리하던 “잠시 대기 후 블록 제거 → 다음 블록 생성” 로직을 SKAction `wait + run` 구조로 대체하여, **SpriteKit 프레임 루프 내에서 자연스럽게 동작**하도록 개선했습니다.
     - Scene 일시정지 또는 종료 시점과 동기화되어, 블록이 제거되면 액션도 자동 정리되므로 별도의 취소 로직이 필요하지 않습니다.
-4. **게임 로직과 Scene 생명주기 간의 동기화 강화**
-    - 블록 낙하, 정렬, 성공/실패 처리, 다음 블록 생성 등이 모두 Scene 업데이트 루프 안에서 수행되므로,
-      
-        게임 일시정지/재개, 종료 시 로직이 **예상치 못하게 실행되는 문제를 해소하여 구조적 안정성, 유지보수성을 개선했습니다.**
