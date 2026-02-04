@@ -22,6 +22,7 @@
 - [Actor로 시작해 MainActor로 끝난 Swift Concurrency 설계 기록](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/Actor%EB%A1%9C-%EC%8B%9C%EC%9E%91%ED%95%B4-MainActor%EB%A1%9C-%EB%81%9D%EB%82%9C-Swift-Concurrency-%EC%84%A4%EA%B3%84-%EA%B8%B0%EB%A1%9D)
 - [버그피하기 게임 성능 최적화 - CPU 피크 안정화](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/%EB%B2%84%EA%B7%B8%ED%94%BC%ED%95%98%EA%B8%B0-%EA%B2%8C%EC%9E%84-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94-%E2%80%90-CPU-%ED%94%BC%ED%81%AC-%EC%95%88%EC%A0%95%ED%99%94)
 - [미션 업데이트 비동기 전환하기 (결과: 해골물☠️)](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/미션-업데이트-비동기-전환하기-(결과:-해골물☠%EF%B8%8F))
+- [StackGameScene 개선: DispatchQueue에서 SpriteKit Frame Cycle로 통합하기](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/StackGameScene-%EA%B0%9C%EC%84%A0:-DispatchQueue%EC%97%90%EC%84%9C-SpriteKit-Frame-Cycle%EB%A1%9C-%ED%86%B5%ED%95%A9%ED%95%98%EA%B8%B0)
 
 📸 데모
 ---
