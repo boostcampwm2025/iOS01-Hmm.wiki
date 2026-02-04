@@ -194,3 +194,11 @@ func runAfterDelay(on block: SKNode, delay: TimeInterval, completion: @escaping 
 3. **SKAction 기반 블록 생성/삭제 딜레이 처리**
     - 기존 DispatchQueue로 처리하던 “잠시 대기 후 블록 제거 → 다음 블록 생성” 로직을 SKAction `wait + run` 구조로 대체하여, **SpriteKit 프레임 루프 내에서 자연스럽게 동작**하도록 개선했습니다.
     - Scene 일시정지 또는 종료 시점과 동기화되어, 블록이 제거되면 액션도 자동 정리되므로 별도의 취소 로직이 필요하지 않습니다.
+4. 로그로 비교
+
+|변경 전|변경 후|
+|-----|------|
+|평균 실행 시간 3.61ms |평균 실행 시간 0.65ms|
+<img  height="200" alt="image" src="https://github.com/user-attachments/assets/8e7a9ef6-35d3-4209-8092-aff6304fcd13" />|<img height="200" alt="image" src="https://github.com/user-attachments/assets/77777dff-a35b-48fc-9d0f-78b9e3faf3d4" />|
+
+> 불필요한 메인 큐 예약 비용이 제거되어 실행 시간이 약 5.6배 감소한것을 확인할 수 있었습니다.
