@@ -194,11 +194,27 @@ func runAfterDelay(on block: SKNode, delay: TimeInterval, completion: @escaping 
 3. **SKAction 기반 블록 생성/삭제 딜레이 처리**
     - 기존 DispatchQueue로 처리하던 “잠시 대기 후 블록 제거 → 다음 블록 생성” 로직을 SKAction `wait + run` 구조로 대체하여, **SpriteKit 프레임 루프 내에서 자연스럽게 동작**하도록 개선했습니다.
     - Scene 일시정지 또는 종료 시점과 동기화되어, 블록이 제거되면 액션도 자동 정리되므로 별도의 취소 로직이 필요하지 않습니다.
-4. **로그로 비교**
+4. 개선 결과 검증
+    - **측정 항목**  
+      DispatchQueue.main.asyncAfter 기반 메인 큐 작업 예약 경로 존재 여부
 
-|변경 전|변경 후|
-|-----|------|
-|평균 실행 시간 3.61ms |평균 실행 시간 0.65ms|
-<img  height="200" alt="image" src="https://github.com/user-attachments/assets/8e7a9ef6-35d3-4209-8092-aff6304fcd13" />|<img height="200" alt="image" src="https://github.com/user-attachments/assets/77777dff-a35b-48fc-9d0f-78b9e3faf3d4" />|
+    - **측정 목표**  
+      블록 낙하 판정 및 후속 처리 로직이 더 이상 메인 큐에 예약되지 않음을 확인
 
-> 불필요한 메인 큐 예약 비용이 제거되어 실행 시간이 약 5.6배 감소한것을 확인할 수 있었습니다.
+    - **측정 방법**  
+      Instruments → Time Profiler → Call Tree에서 `dispatch_after` 검색
+
+    - **측정 결과**
+      - 개선 전 Time Profiler의 Call Tree를 확인한 결과, `dispatch_after` 함수가 메인 스레드에서 실행되는 경로를 확인할 수 있었습니다.
+      - 개선 후 동일 구간을 측정했을 때, `dispatch_after` 호출 경로가 관측되지 않았습니다.
+
+    |개선 전|개선 후|
+    |-----|------|
+    |<img height="300" alt="image" src="https://github.com/user-attachments/assets/6736778d-d6d4-4cd6-b077-679fcd88ad1c"/>|<img height="300" alt="image" src="https://github.com/user-attachments/assets/8c0c3d3d-bd53-4b93-9ac9-d29b311f958c" />|
+
+
+
+  - 이번 개선을 통해 블록 낙하 완료 판단 로직을  
+  DispatchQueue 기반 재귀 폴링 구조에서 SpriteKit의 `didSimulatePhysics` 라이프사이클 기반 처리로 전환하였으며,  
+  그 결과 메인 큐에 반복적으로 예약되던 지연 호출을 제거할 수 있었습니다.
+
