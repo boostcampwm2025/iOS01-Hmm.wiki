@@ -11,7 +11,7 @@
 
 블록이 낙하하는 구간 동안 **`evaluateBlock` 함수의 실행이** `DispatchQueue.main.asyncAfter`를 통해 메인 큐에 예약되는 패턴을 확인하였습니다.
 
-해당 로직은 SpriteKit의 프레임 루프와 분리된 방식으로 동작하고 있어, Scene의 일시정지나 종료 시점과 무관하게 평가 로직이 예약·실행될 가능성이 있으며, 지속적인 스케줄링 비용 또한 발생하므로 개선의 여지가 있다고 판단했습니다.
+해당 로직은 SpriteKit의 프레임 루프와 분리된 방식으로 동작하고 있어, Scene의 일시정지나 종료 시점과 무관하게 평가 로직이 예약·실행될 가능성이 있으며, 불필요한 스케줄링 비용 또한 발생하므로 개선의 여지가 있다고 판단했습니다.
 
 ---
 
@@ -187,22 +187,24 @@ func runAfterDelay(on block: SKNode, delay: TimeInterval, completion: @escaping 
 
 1. **DispatchQueue 기반 반복 예약 제거**
     - 기존 `evaluateBlock`과 `spawnBlock`의 반복 `DispatchQueue.main.asyncAfter` 호출이 제거되었습니다.
-    - 매 실행시 메인 큐에 작업을 예약하는 스케줄링 오버헤드가 발생하지 않습니다.
+    - 매 실행시 메인 큐에 작업을 예약하는 스케줄링 비용이 발생하지 않습니다.
     - Scene 일시정지나 블록 제거 시에도 예약된 클로저가 실행될 가능성이 차단되었습니다.
 2. **블록 낙하 판정 로직을 SpriteKit 프레임 루프에 통합**
     - `didSimulatePhysics()`를 활용하여 블록 낙하 위치 판정이 물리 계산 이후 단계에서 보다 정확히 수행되도록 변경되었습니다.
+    - 0.05초라는 임의의 간격을 사용하지 않고, 프레임 주기마다 업데이트하여 반응성과 정확도를 향상시켰습니다.
 3. **SKAction 기반 블록 생성/삭제 딜레이 처리**
     - 기존 DispatchQueue로 처리하던 “잠시 대기 후 블록 제거 → 다음 블록 생성” 로직을 SKAction `wait + run` 구조로 대체하여, **SpriteKit 프레임 루프 내에서 자연스럽게 동작**하도록 개선했습니다.
     - Scene 일시정지 또는 종료 시점과 동기화되어, 블록이 제거되면 액션도 자동 정리되므로 별도의 취소 로직이 필요하지 않습니다.
 4. **개선 결과 검증**
     - **측정 항목**  
-      DispatchQueue.main.asyncAfter 기반 메인 큐 작업 예약 경로 존재 여부
+      - DispatchQueue.main.asyncAfter 기반 메인 큐 작업 예약 경로 존재 여부
 
     - **측정 목표**  
-      블록 낙하 판정 및 후속 처리 로직이 더 이상 메인 큐에 예약되지 않음을 확인
+      - 블록 낙하 판정 및 후속 처리 로직이 더 이상 메인 큐에 예약되지 않음을 확인
 
-    - **측정 방법**  
-      Instruments → Time Profiler → Call Tree에서 `dispatch_after` 검색
+    - **측정 방법** 
+      - 개선 전/후 코드를 각각 실행하여, 블록을 낙하하는 행위를 20번 반복 후 종료.
+      - 실기기(iphone 14, 26.2) 연결 → Profile 모드에서 Instruments Time Profiler 실행 → Call Tree에서 `dispatch_after` 검색
 
     - **측정 결과**
       - 개선 전 Time Profiler의 Call Tree를 확인한 결과, `dispatch_after` 함수가 메인 스레드에서 실행되는 경로를 확인할 수 있었습니다.
