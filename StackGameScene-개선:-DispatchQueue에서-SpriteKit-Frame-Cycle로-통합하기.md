@@ -216,7 +216,6 @@ func runAfterDelay(on block: SKNode, delay: TimeInterval, completion: @escaping 
 
 
 
-  - 이번 개선을 통해 블록 낙하 완료 판단 로직을  
-  DispatchQueue 기반 재귀 폴링 구조에서 SpriteKit의 `didSimulatePhysics` 라이프사이클 기반 처리로 전환하였으며,  
+  - 이번 개선을 통해 블록 낙하 완료 판단 로직을 DispatchQueue 기반 재귀 폴링 구조에서 SpriteKit의 `didSimulatePhysics` 라이프사이클 기반 처리로 전환하였으며,  
   그 결과 메인 큐에 반복적으로 예약되던 지연 호출을 제거할 수 있었습니다.
 
