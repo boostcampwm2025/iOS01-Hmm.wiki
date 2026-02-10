@@ -1,9 +1,8 @@
 ## **Situation (상황)**
 <img width="200"  alt="스크린샷, 2026-02-05 오전 2 19 02" src="https://github.com/user-attachments/assets/f33c9647-27d1-4833-bbb3-c691746192a5" />
 
-`StackGame`에서 메인 스레드 과부하 지점을 찾으려고 했으나, 게임 모델 로직에서는 적절한 개선 지점이 발견되지 않았습니다.
-
-대신 실제 렌더링과 프레임 단위 로직이 집중되어 있는 **SpriteKit 기반의 `StackGameScene` 내부가 메인 스레드 부하의 주요 원인일 가능성이 높다고 판단하여**, 분석 대상을 `StackGameScene`으로 전환하였습니다.
+"데이터 쌓기" 게임 화면의 실제 렌더링과 프레임 단위 로직이 집중되어 있는 **SpriteKit 기반의 `StackGameScene` 내부에서
+불필요하게 메인 스레드가 사용되는 지점이나 과부하 지점을 찾아 개선하기 위해**, `StackGameScene` 파일에 대한 성능 분석을 진행하였습니다.
 
 <img width="700" alt="image" src="https://github.com/user-attachments/assets/bd9f02fc-0f93-49a8-b49e-4b16bd9e3a13" />
 
