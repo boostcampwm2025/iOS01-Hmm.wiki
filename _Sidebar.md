@@ -24,7 +24,7 @@
 - [미션 업데이트 비동기 전환하기 (결과: 해골물☠️)](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/미션-업데이트-비동기-전환하기-(결과:-해골물☠%EF%B8%8F))
 - [StackGameScene 개선: DispatchQueue에서 SpriteKit Frame Cycle로 통합하기](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/StackGameScene-%EA%B0%9C%EC%84%A0:-DispatchQueue%EC%97%90%EC%84%9C-SpriteKit-Frame-Cycle%EB%A1%9C-%ED%86%B5%ED%95%A9%ED%95%98%EA%B8%B0)
 - [CPU 피크 조사 및 결론](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/게임-내-CPU-피크-조사-및-결론)
-- [Figma 디자인 리소스 Export 자동화(https://github.com/boostcampwm2025/iOS01-Hmm/wiki/Automator-%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8-%EC%8B%A4%ED%96%89%EC%9C%BC%EB%A1%9C-Figma-%EB%94%94%EC%9E%90%EC%9D%B8-%EB%A6%AC%EC%86%8C%EC%8A%A4-Export-%EC%9E%90%EB%8F%99%ED%99%94)
+- [Figma 디자인 리소스 Export 자동화](https://github.com/boostcampwm2025/iOS01-Hmm/wiki/Automator-%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8-%EC%8B%A4%ED%96%89%EC%9C%BC%EB%A1%9C-Figma-%EB%94%94%EC%9E%90%EC%9D%B8-%EB%A6%AC%EC%86%8C%EC%8A%A4-Export-%EC%9E%90%EB%8F%99%ED%99%94)
 
 📸 데모
 ---
