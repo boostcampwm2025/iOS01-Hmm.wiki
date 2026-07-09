@@ -2,7 +2,7 @@
 <img width="200"  alt="스크린샷, 2026-02-05 오전 2 19 02" src="https://github.com/user-attachments/assets/f33c9647-27d1-4833-bbb3-c691746192a5" />
 
 "데이터 쌓기" 게임 화면의 실제 렌더링과 프레임 단위 로직이 집중되어 있는 **SpriteKit 기반의 `StackGameScene` 내부에서
-불필요하게 메인 스레드가 사용되는 지점이나 과부하 지점을 찾아 개선하기 위해**, `StackGameScene` 파일에 대한 성능 분석을 진행하였습니다.
+불필요하게 메인 스레드가 사용되는 지점을 찾아 개선하기 위해**, `StackGameScene` 파일에 대한 성능 분석을 진행하였습니다.
 
 <img width="700" alt="image" src="https://github.com/user-attachments/assets/bd9f02fc-0f93-49a8-b49e-4b16bd9e3a13" />
 
@@ -10,7 +10,9 @@
 
 블록이 낙하하는 구간 동안 **`evaluateBlock` 함수의 실행이** `DispatchQueue.main.asyncAfter`를 통해 메인 큐에 예약되는 패턴을 확인하였습니다.
 
-해당 로직은 SpriteKit의 프레임 루프와 분리된 방식으로 동작하고 있어, Scene의 일시정지나 종료 시점과 무관하게 평가 로직이 예약·실행될 가능성이 있으며, 불필요한 스케줄링 비용 또한 발생하므로 개선의 여지가 있다고 판단했습니다.
+블록을 생성하고 좌우로 움직이는 `spawnBlock` 함수의 로직도 동일한 방식으로 메인 큐에 예약되는 것을 확인했습니다.
+
+이러한 구조는 SpriteKit의 프레임 루프와 분리된 방식으로 동작하고 있어, Scene의 일시정지나 종료 시점과 무관하게 로직이 실행될 가능성이 있으며, 불필요한 스케줄링 비용 또한 발생하므로 개선의 여지가 있다고 판단했습니다.
 
 ---
 
